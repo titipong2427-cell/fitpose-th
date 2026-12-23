@@ -681,7 +681,7 @@ const EXERCISES = [
     sets: "4 เซ็ต × 12–15 ครั้ง",
     restSec: 60,
     calories: 56,
-    pose: "bridge",
+    pose: "hipthrust",
     steps: [
       "นั่งพิงเบาะหลังให้ขอบเบาะอยู่บริเวณสะบัก คาดสายรัดเหนือสะโพกให้กระชับ",
       "วางเท้าราบกว้างเท่าหัวไหล่บนแป้นเหยียบ เข่าทำมุมประมาณ 90 องศาเมื่อยกขึ้น",
@@ -828,7 +828,8 @@ const POSE_IMAGES = {
   plank: "./images/plank_3d.jpg",
   superman: "./images/superman_3d.jpg",
   row: "./images/dumbbell_row_3d.jpg",
-  bridge: "./images/glute_bridge_3d.jpg"
+  bridge: "./images/glute_bridge_3d.jpg",
+  hipthrust: "./images/hip_thrust_3d.jpg"
 };
 
 function renderVisual(ex) {

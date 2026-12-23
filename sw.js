@@ -1,9 +1,9 @@
-const CACHE_NAME = "fitpose-th-v8";
+const CACHE_NAME = "fitpose-th-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=8",
-  "./app.js?v=8",
+  "./styles.css?v=9",
+  "./app.js?v=9",
   "./manifest.json",
   "./icon.svg",
   "./images/squat_3d.jpg",
@@ -17,7 +17,8 @@ const ASSETS = [
   "./images/plank_3d.jpg",
   "./images/superman_3d.jpg",
   "./images/dumbbell_row_3d.jpg",
-  "./images/glute_bridge_3d.jpg"
+  "./images/glute_bridge_3d.jpg",
+  "./images/hip_thrust_3d.jpg"
 ];
 
 self.addEventListener("install", event => {
