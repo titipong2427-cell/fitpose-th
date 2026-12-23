@@ -158,7 +158,7 @@ const EXERCISES = [
     sets: "3 เซ็ต × 12 ครั้ง (ค้าง 2 วิ)",
     restSec: 45,
     calories: 25,
-    pose: "plank",
+    pose: "superman",
     steps: [
       "นอนคว่ำบนเสื่อโยคะ เหยียดแขนไปด้านหน้าและขาเหยียดตรง",
       "เกร็งหลังล่างและก้น ยกหน้าอก แขน และขาขึ้นจากพื้นพร้อมกัน",
@@ -575,6 +575,7 @@ const POSE_IMAGES = {
   crunch: "./images/cable_crunch_3d.jpg",
   curl: "./images/bicep_curl_3d.jpg",
   plank: "./images/plank_3d.jpg",
+  superman: "./images/superman_3d.jpg",
   row: "./images/dumbbell_row_3d.jpg",
   bridge: "./images/glute_bridge_3d.jpg"
 };

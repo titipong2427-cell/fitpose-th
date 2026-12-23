@@ -1,9 +1,9 @@
-const CACHE_NAME = "fitpose-th-v5";
+const CACHE_NAME = "fitpose-th-v6";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=5",
+  "./styles.css?v=6",
+  "./app.js?v=6",
   "./manifest.json",
   "./icon.svg",
   "./images/squat_3d.jpg",
@@ -15,6 +15,7 @@ const ASSETS = [
   "./images/cable_crunch_3d.jpg",
   "./images/bicep_curl_3d.jpg",
   "./images/plank_3d.jpg",
+  "./images/superman_3d.jpg",
   "./images/dumbbell_row_3d.jpg",
   "./images/glute_bridge_3d.jpg"
 ];
