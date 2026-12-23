@@ -1,9 +1,9 @@
-const CACHE_NAME = "fitpose-th-v4";
+const CACHE_NAME = "fitpose-th-v5";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=5",
+  "./app.js?v=5",
   "./manifest.json",
   "./icon.svg",
   "./images/squat_3d.jpg",
@@ -35,8 +35,15 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
+// Network-first so updates always appear immediately online, with offline cache fallback
 self.addEventListener("fetch", event => {
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    fetch(event.request)
+      .then(response => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
