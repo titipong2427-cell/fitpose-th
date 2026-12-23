@@ -1,0 +1,19 @@
+{
+  "name": "FitPose TH — ท่าออกกำลังกายชาย-หญิง",
+  "short_name": "FitPose TH",
+  "description": "แอพคู่มือท่าออกกำลังกายแยกชาย-หญิง พร้อมตัวจับเวลาพักและตารางฝึกประจำวัน ใช้งานออฟไลน์ได้ตลอด",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

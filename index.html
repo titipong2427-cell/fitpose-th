@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPose TH — แอพท่าออกกำลังกายแยกชาย-หญิง</title>
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitPose TH" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-gender="male">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💪</div>
+        <div>
+          <h1 class="brand-title">FitPose <span>TH</span></h1>
+          <p class="brand-sub">คู่มือท่าออกกำลังกายแยกชาย–หญิง</p>
+        </div>
+      </div>
+
+      <!-- Gender Switch -->
+      <div class="gender-switch" role="tablist" aria-label="เลือกเพศ">
+        <button class="gender-btn active" data-gender="male" role="tab" aria-selected="true">
+          <span class="g-icon">♂</span> ผู้ชาย
+        </button>
+        <button class="gender-btn" data-gender="female" role="tab" aria-selected="false">
+          <span class="g-icon">♀</span> ผู้หญิง
+        </button>
+      </div>
+
+      <button class="plan-toggle-btn" id="openPlanBtn" aria-label="เปิดตารางฝึกวันนี้">
+        <span>📋 ตารางฝึก</span>
+        <span class="plan-badge" id="planCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Summary Banner -->
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-text">
+        <span class="hero-pill" id="heroPill">โหมดผู้ชาย · สร้างกล้ามเนื้อและพละกำลัง</span>
+        <h2 id="heroTitle">โปรแกรมท่าออกกำลังกายสำหรับผู้ชาย</h2>
+        <p id="heroDesc">เน้นการสร้างความแข็งแรง กล้ามเนื้ออก หลัง ไหล่ แขน แกนกลาง และช่วงล่าง พร้อมคำแนะนำเซ็ตและเวลาพักที่เหมาะสม</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong id="statTotal">0</strong>
+          <span>ท่าทั้งหมด</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statShowing">0</strong>
+          <span>กำลังแสดง</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statDone">0</strong>
+          <span>ฝึกแล้ววันนี้</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="controls-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อท่า เช่น วิดพื้น, สควอท, แพลงก์..." />
+      </div>
+
+      <div class="select-wrap">
+        <select id="levelFilter" aria-label="ระดับความยาก">
+          <option value="all">ทุกระดับ</option>
+          <option value="มือใหม่">มือใหม่</option>
+          <option value="ปานกลาง">ปานกลาง</option>
+          <option value="ขั้นสูง">ขั้นสูง</option>
+        </select>
+
+        <select id="equipFilter" aria-label="อุปกรณ์">
+          <option value="all">ทุกอุปกรณ์</option>
+          <option value="เครื่องเล่นยิม">เครื่องเล่นยิม</option>
+          <option value="ดัมเบล">ดัมเบล</option>
+          <option value="ไม่ต้องใช้อุปกรณ์">ไม่ต้องใช้อุปกรณ์</option>
+          <option value="เสื่อโยคะ">เสื่อโยคะ</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Muscle Group Chips -->
+    <nav class="chips-bar" id="muscleChips" aria-label="หมวดกล้ามเนื้อ"></nav>
+
+    <!-- Exercise Grid -->
+    <section class="exercise-grid" id="exerciseGrid" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <h3>ไม่พบท่าออกกำลังกายที่ค้นหา</h3>
+      <p>ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+      <button class="btn-secondary" id="resetFiltersBtn">ล้างตัวกรอง</button>
+    </div>
+  </main>
+
+  <!-- Exercise Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="ปิด">✕</button>
+      <div class="modal-header">
+        <div class="modal-illustration" id="modalSvg"></div>
+        <div class="modal-title-group">
+          <div class="badge-row">
+            <span class="tag muscle-tag" id="modalMuscle"></span>
+            <span class="tag level-tag" id="modalLevel"></span>
+            <span class="tag equip-tag" id="modalEquip"></span>
+          </div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-en" id="modalEn"></p>
+          <div class="modal-metrics">
+            <div class="metric-item">
+              <span>จำนวน</span>
+              <strong id="modalSets"></strong>
+            </div>
+            <div class="metric-item">
+              <span>เวลาพัก</span>
+              <strong id="modalRest"></strong>
+            </div>
+            <div class="metric-item">
+              <span>เผาผลาญ</span>
+              <strong id="modalCal"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-section">
+          <h3>ขั้นตอนการฝึก</h3>
+          <ol class="steps-list" id="modalSteps"></ol>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-box breath">
+            <h4>🌬️ การหายใจ</h4>
+            <p id="modalBreath"></p>
+          </div>
+          <div class="tip-box caution">
+            <h4>⚠️ ข้อควรระวัง</h4>
+            <p id="modalCaution"></p>
+          </div>
+        </div>
+
+        <!-- Built-in Rest Timer -->
+        <div class="timer-box">
+          <div>
+            <h4>⏱️ ตัวจับเวลาพักเซ็ต</h4>
+            <p class="timer-sub">กดเริ่มเพื่อจับเวลาพักตามที่แนะนำ</p>
+          </div>
+          <div class="timer-display" id="timerDisplay">00:60</div>
+          <div class="timer-actions">
+            <button class="btn-primary" id="timerStartBtn">เริ่มจับเวลา</button>
+            <button class="btn-secondary" id="timerResetBtn">รีเซ็ต</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-primary full" id="modalAddPlanBtn">+ เพิ่มลงตารางฝึกวันนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workout Plan Drawer -->
+  <div class="drawer-backdrop hidden" id="planDrawer">
+    <aside class="drawer-panel" role="dialog" aria-label="ตารางฝึกวันนี้">
+      <div class="drawer-header">
+        <div>
+          <h3>📋 ตารางฝึกวันนี้</h3>
+          <p id="planSummaryText">ยังไม่ได้เลือกท่าออกกำลังกาย</p>
+        </div>
+        <button class="modal-close" id="closePlanBtn" aria-label="ปิด">✕</button>
+      </div>
+
+      <div class="drawer-body" id="planList"></div>
+
+      <div class="drawer-footer">
+        <div class="plan-totals">
+          <span>รวมเผาผลาญประมาณ: <strong id="planTotalCal">0 kcal</strong></span>
+          <span>เสร็จแล้ว: <strong id="planDoneRatio">0/0</strong></span>
+        </div>
+        <button class="btn-secondary full" id="clearPlanBtn">ล้างตารางฝึกทั้งหมด</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="app-footer">
+    <p>FitPose TH · ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์ของคุณ (LocalStorage) · ควรวอร์มอัป 5–10 นาทีก่อนออกกำลังกายทุกครั้ง</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
