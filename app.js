@@ -1179,7 +1179,7 @@ function renderExercises() {
     return `
       <article class="exercise-card" data-id="${ex.id}">
         <div class="card-visual ${POSE_IMAGES[ex.pose] ? "has-photo" : ""}">
-          <span class="card-live-badge"><span class="card-live-dot"></span>3D</span>
+          <span class="card-live-badge"><span class="card-live-dot"></span>${ex.sketchfabId ? "🎬 3D หมุนได้" : "3D"}</span>
           ${renderVisual(ex)}
           <span class="card-equip-badge">${ex.equip}</span>
         </div>
@@ -1288,6 +1288,7 @@ function openModal(ex) {
   state.timerRemaining = ex.restSec;
   timerDisplay.textContent = formatTime(state.timerRemaining);
   modalSvg.classList.toggle("has-photo", Boolean(POSE_IMAGES[ex.pose]) && !ex.sketchfabId);
+  modalSvg.classList.toggle("has-sketchfab", Boolean(ex.sketchfabId));
   modalSvg.innerHTML = ex.sketchfabId
     ? `<iframe class="sketchfab-frame" title="${ex.name}" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/${ex.sketchfabId}/embed?autostart=1&ui_infos=0&ui_watermark=0&ui_hint=0"></iframe>`
     : renderVisual(ex);

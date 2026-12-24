@@ -413,6 +413,13 @@ button, input, select {
   object-fit: cover;
 }
 
+.modal-illustration.has-sketchfab {
+  width: 100%;
+  height: 250px;
+  padding: 0;
+  overflow: hidden;
+}
+
 .modal-illustration iframe.sketchfab-frame {
   width: 100%;
   height: 100%;
