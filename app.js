@@ -2,6 +2,7 @@ const EXERCISES = [
   // ================= MALE =================
   {
     id: "m-lat-pulldown",
+    sketchfabId: "164f19da64494642be5b4a203c1b1468",
     gender: "male",
     name: "เลทพูลดาวน์ (ดึงหลัง)",
     en: "Lat Pulldown Machine",
@@ -44,6 +45,7 @@ const EXERCISES = [
   },
   {
     id: "m-leg-press",
+    sketchfabId: "49ab42b9ee0c4e4fbd0407fb48b0a4d4",
     gender: "male",
     name: "เลกเพรสแมชชีน",
     en: "Leg Press Machine",
@@ -212,6 +214,7 @@ const EXERCISES = [
   },
   {
     id: "m-squat",
+    sketchfabId: "c476464294ed4a67bafb27ca7fc114a1",
     gender: "male",
     name: "สควอท",
     en: "Bodyweight / Goblet Squat",
@@ -296,6 +299,7 @@ const EXERCISES = [
   },
   {
     id: "m-seated-row-machine",
+    sketchfabId: "201736c5f3974529a1c4fdc5e6bb6074",
     gender: "male",
     name: "ซีทเต็ดเคเบิลโรว์",
     en: "Seated Cable Row Machine",
@@ -340,6 +344,7 @@ const EXERCISES = [
   // ================= FEMALE =================
   {
     id: "f-lat-pulldown",
+    sketchfabId: "164f19da64494642be5b4a203c1b1468",
     gender: "female",
     name: "เลทพูลดาวน์ (กระชับแผ่นหลัง)",
     en: "Lat Pulldown Machine",
@@ -361,6 +366,7 @@ const EXERCISES = [
   },
   {
     id: "f-leg-press",
+    sketchfabId: "49ab42b9ee0c4e4fbd0407fb48b0a4d4",
     gender: "female",
     name: "เลกเพรส (ปั้นก้นและต้นขา)",
     en: "Leg Press Machine",
@@ -672,6 +678,7 @@ const EXERCISES = [
   },
   {
     id: "f-hip-thrust-machine",
+    sketchfabId: "1076a704673b4386966215962132cc51",
     gender: "female",
     name: "ฮิปทรัสต์แมชชีน (ปั้นก้นเด้ง)",
     en: "Hip Thrust Machine",
@@ -1280,8 +1287,10 @@ function openModal(ex) {
   stopTimer();
   state.timerRemaining = ex.restSec;
   timerDisplay.textContent = formatTime(state.timerRemaining);
-  modalSvg.classList.toggle("has-photo", Boolean(POSE_IMAGES[ex.pose]));
-  modalSvg.innerHTML = renderVisual(ex);
+  modalSvg.classList.toggle("has-photo", Boolean(POSE_IMAGES[ex.pose]) && !ex.sketchfabId);
+  modalSvg.innerHTML = ex.sketchfabId
+    ? `<iframe class="sketchfab-frame" title="${ex.name}" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/${ex.sketchfabId}/embed?autostart=1&ui_infos=0&ui_watermark=0&ui_hint=0"></iframe>`
+    : renderVisual(ex);
   modalMuscle.textContent = ex.muscle;
   modalLevel.textContent = ex.level;
   modalEquip.textContent = ex.equip;
